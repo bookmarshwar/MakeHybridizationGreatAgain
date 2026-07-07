@@ -33,11 +33,8 @@ public class BlockAdaptiveEnvironmentAdapter extends BlockCasingsAbstract {
     /** 最高等级 UXV */
     public final static int MAX_TIER = VoltageIndex.UXV;
 
-    @SideOnly(Side.CLIENT)
     protected IIcon[] mTopIcons;
-    @SideOnly(Side.CLIENT)
     protected IIcon[] mSideIcons;
-    @SideOnly(Side.CLIENT)
     protected IIcon[] mBottomIcons;
 
     /** 侧面的贴图路径前缀 */
@@ -82,7 +79,6 @@ public class BlockAdaptiveEnvironmentAdapter extends BlockCasingsAbstract {
     }
 
     @Override
-    @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
         // meta 超出范围时使用默认钢外壳贴图
         if (meta < MIN_TIER || meta > MAX_TIER) {
