@@ -24,7 +24,8 @@ public class Mixin_CropsNH_INF {
         at = @At(
             value = "INVOKE",
             target = "Lcom/gtnewhorizon/cropsnh/api/ICropCard;getCrossingThreshold()F",
-            shift = At.Shift.BEFORE))
+            shift = At.Shift.BEFORE),
+        remap = false)
     public void addInformation(ItemStack stack, EntityPlayer player, List<String> toolTip,
         boolean showAdvancedItemTooltips, CallbackInfo ci) {
         int overclock = getOverclockFromStack(stack);
