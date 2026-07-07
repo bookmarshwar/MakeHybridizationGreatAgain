@@ -33,9 +33,16 @@
  *
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
-dependencies {
-    //runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.26-GTNH:dev")
-    api("com.github.GTNewHorizons:GT5-Unofficial:5.09.51.459:dev")
-    api("com.github.GTNewHorizons:NotEnoughItems:2.7.4-GTNH:dev")
 
+dependencies {
+
+    implementation(gtnhDev("GT5-Unofficial"))
+    implementation(gtnhDev("NotEnoughItems"))
+    implementation(gtnhDev("CropsNH"))
+    implementation(gtnhDev("ForestryMC"))
+}
+
+@SuppressWarnings('GrMethodMayBeStatic')
+String gtnhDev(String name, String classifier = "dev") {
+    return elytraModpackVersion.gtnh(name, classifier)
 }

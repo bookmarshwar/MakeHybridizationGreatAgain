@@ -5,6 +5,7 @@ import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.folk.MakeHybridizationGreatAgain.loader.BlocksLoader;
 import com.folk.MakeHybridizationGreatAgain.loader.MachineLoader;
 import com.folk.MakeHybridizationGreatAgain.loader.RecipeLoader;
 import com.folk.MakeHybridizationGreatAgain.materials.WerkstoffLoader;
@@ -39,6 +40,7 @@ public class MakeHybridizationGreatAgain {
     public void preInit(FMLPreInitializationEvent event) {
         proxy.preInit(event);
         WerkstoffLoader.init();
+        new BlocksLoader(event);
     }
 
     @Mod.EventHandler
