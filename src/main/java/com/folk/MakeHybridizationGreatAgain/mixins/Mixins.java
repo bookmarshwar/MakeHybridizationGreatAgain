@@ -12,9 +12,12 @@ public enum Mixins implements IMixins {
     // You should declare all of your mixins early and late in this same enum
 
     EXAMPLE(new MixinBuilder().setPhase(Phase.EARLY)
-        .addClientMixins("MixinMinecraft_Example")
         .addClientMixins("Mixin_IC2CropSeed")
         .addClientMixins("Mixin_TitleEntityCrop")
+        .addClientMixins("Mixin_CropsNH_INF")
+        .addClientMixins("Mixin_CropsNHTileCropSticks")
+        .addClientMixins("Mixin_MTEIndustrialFarm_Structure")
+        .addClientMixins("Mixin_MTEIndustrialFarm_EnvEffect")
 
     );
 

@@ -148,7 +148,7 @@ public class CropEngineer extends BaseMachine<CropEngineer> implements IAddUIWid
                     HatchElementBuilder.<CropEngineer>builder()
                         .atLeast(HatchElement.InputHatch, HatchElement.OutputHatch)
                         .adder(CropEngineer::addToMachineList)
-                        .dot(1)
+                        // .dot(1)
                         .casingIndex(10)
                         .buildAndChain(GregTechAPI.sBlockCasings1, 10))
                 .build();
@@ -190,7 +190,7 @@ public class CropEngineer extends BaseMachine<CropEngineer> implements IAddUIWid
                     .generateSeeds(cropcard, (byte) 127, tec.getGain(), tec.getResistance(), (byte) 4);
                 setOverclockFromStack(newSeed, getOverclockFromStack(stack));
 
-                addOutput(newSeed);
+                // addOutput(newSeed);
                 mEfficiencyIncrease = 10000;
                 mMaxProgresstime = 100;
                 this.count++;

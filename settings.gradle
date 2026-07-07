@@ -1,0 +1,23 @@
+pluginManagement {
+    repositories {
+        // 先加 JitPack，确保 elytra-conventions 能被找到
+        maven {
+            name = "JitPack"
+            url = uri("https://jitpack.io")
+        }
+
+        // 再加 GTNH 自己的 Maven
+        maven {
+            name = "GTNH Maven"
+            url = uri("https://nexus.gtnewhorizons.com/repository/public/")
+        }
+
+        gradlePluginPortal()
+        mavenCentral()
+        mavenLocal()
+    }
+}
+
+plugins {
+    id("com.gtnewhorizons.gtnhsettingsconvention") version("2.0.26")
+}

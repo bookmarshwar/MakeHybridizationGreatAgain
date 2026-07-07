@@ -309,7 +309,7 @@ public class AutomatedBreedingFacility extends BaseMachine<AutomatedBreedingFaci
                     HatchElementBuilder.<AutomatedBreedingFacility>builder()
                         .atLeast(HatchElement.InputHatch, HatchElement.OutputHatch, HatchElement.Energy)
                         .adder(AutomatedBreedingFacility::addToMachineList)
-                        .dot(1)
+                        // .dot(1)
                         .casingIndex(CasingTextureId)
                         .buildAndChain(GregTechAPI.sBlockCasings1, CasingTextureId))
 
