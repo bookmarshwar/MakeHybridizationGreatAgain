@@ -1,3 +1,4 @@
+
 name: Build and test
 
 on:
@@ -9,6 +10,6 @@ on:
 jobs:
   build-and-test:
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/build-and-test.yml@master
-    secrets: inherit
     with:
-      timeout: 900
+      timeout: 180
+    secrets: inherit
