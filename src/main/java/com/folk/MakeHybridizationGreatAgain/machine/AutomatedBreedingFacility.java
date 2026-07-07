@@ -52,6 +52,8 @@ import com.gtnewhorizons.modularui.common.widget.DynamicTextWidget;
 import com.gtnewhorizons.modularui.common.widget.TextWidget;
 
 import bartworks.API.BorosilicateGlass;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.GregTechAPI;
 import gregtech.api.enums.HatchElement;
 import gregtech.api.gui.modularui.GTUITextures;
@@ -476,6 +478,7 @@ public class AutomatedBreedingFacility extends BaseMachine<AutomatedBreedingFaci
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public void onRenderWorldLast(TileEntity te, RenderWorldLastEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
         EntityPlayerSP player = mc.thePlayer;
