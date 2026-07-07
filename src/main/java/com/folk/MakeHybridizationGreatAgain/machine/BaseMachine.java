@@ -14,14 +14,15 @@ import net.minecraftforge.client.event.RenderWorldLastEvent;
 
 import org.lwjgl.opengl.GL11;
 
-import com.folk.MakeHybridizationGreatAgain.api.IRender;
 import com.gtnewhorizon.structurelib.alignment.constructable.IConstructable;
 import com.gtnewhorizon.structurelib.alignment.constructable.ISurvivalConstructable;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.metatileentity.implementations.MTEExtendedPowerMultiBlockBase;
 
 public abstract class BaseMachine<T extends BaseMachine<T>> extends MTEExtendedPowerMultiBlockBase<T>
-    implements IConstructable, ISurvivalConstructable, IRender {
+    implements IConstructable, ISurvivalConstructable {
 
     public BaseMachine(int aID, String aName, String aNameRegional) {
         super(aID, aName, aNameRegional);
@@ -32,12 +33,12 @@ public abstract class BaseMachine<T extends BaseMachine<T>> extends MTEExtendedP
     }
 
     // 添加render渲染
-    @Override
+    @SideOnly(Side.CLIENT)
     public void onRenderWorldLast(TileEntity te, RenderWorldLastEvent event) {
         return;
     }
 
-    @Override
+    @SideOnly(Side.CLIENT)
     public void onRenderBlockPre(TileEntity te, RenderWorldEvent event) {
         return;
     }
@@ -52,7 +53,7 @@ public abstract class BaseMachine<T extends BaseMachine<T>> extends MTEExtendedP
         mWrench = true;
     }
 
-    // 在指定位置渲染指定视角的方块指定旋转角度
+    @SideOnly(Side.CLIENT)
     BaseMachine<T> renderBlockAt(double worldX, double worldY, double worldZ, Block blockToRender, double renderX,
         double renderY, double renderZ, float angle) {
         GL11.glPushMatrix();
@@ -64,6 +65,7 @@ public abstract class BaseMachine<T extends BaseMachine<T>> extends MTEExtendedP
         return this;
     }
 
+    @SideOnly(Side.CLIENT)
     BaseMachine<T> renderItemAt(double worldX, double worldY, double worldZ, ItemStack itemToRender, double renderX,
         double renderY, double renderZ, float angle, float scale) {
         GL11.glPushMatrix();
