@@ -11,5 +11,5 @@ jobs:
   build-and-test:
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/build-and-test.yml@master
     with:
-      timeout: 18000
+      timeout: 180
     secrets: inherit
