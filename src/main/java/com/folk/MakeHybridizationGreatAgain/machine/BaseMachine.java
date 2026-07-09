@@ -1,5 +1,6 @@
 package com.folk.MakeHybridizationGreatAgain.machine;
 
+import com.folk.MakeHybridizationGreatAgain.api.IRender;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemRenderer;
@@ -22,7 +23,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import gregtech.api.metatileentity.implementations.MTEExtendedPowerMultiBlockBase;
 
 public abstract class BaseMachine<T extends BaseMachine<T>> extends MTEExtendedPowerMultiBlockBase<T>
-    implements IConstructable, ISurvivalConstructable {
+    implements IConstructable, ISurvivalConstructable, IRender {
 
     public BaseMachine(int aID, String aName, String aNameRegional) {
         super(aID, aName, aNameRegional);

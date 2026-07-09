@@ -309,7 +309,7 @@ public class RenderHandler {
     // e.printStackTrace();
     // }
     // }
-
+    //检查是否存在渲染接口
     private boolean isTargetMyMachine(TileEntity te) {
         if (!(te instanceof IGregTechTileEntity)) return false;
         IMetaTileEntity mte = ((IGregTechTileEntity) te).getMetaTileEntity();
