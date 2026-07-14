@@ -1,5 +1,6 @@
 package com.folk.MakeHybridizationGreatAgain;
 
+import com.folk.MakeHybridizationGreatAgain.loader.SeedsLoader;
 import net.minecraftforge.common.MinecraftForge;
 
 import org.apache.logging.log4j.LogManager;
@@ -40,6 +41,7 @@ public class MakeHybridizationGreatAgain {
     public void preInit(FMLPreInitializationEvent event) {
         proxy.preInit(event);
         WerkstoffLoader.init();
+        SeedsLoader.preInit();
         new BlocksLoader(event);
     }
 

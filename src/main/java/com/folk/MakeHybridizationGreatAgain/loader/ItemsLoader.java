@@ -18,4 +18,5 @@ public class ItemsLoader {
     private static void IRegistry(Item item) {
         GameRegistry.registerItem(item, "111");
     }
+
 }
