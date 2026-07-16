@@ -1,13 +1,16 @@
 package com.folk.MakeHybridizationGreatAgain.commands;
 
+import com.folk.MakeHybridizationGreatAgain.loader.SeedsLoader;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentText;
 import net.minecraftforge.oredict.OreDictionary;
+
 import cpw.mods.fml.common.registry.GameRegistry;
 
 public class CommandItemInfo extends CommandBase {
+
     @Override
     public String getCommandName() {
         return "iteminfo";
@@ -27,7 +30,8 @@ public class CommandItemInfo extends CommandBase {
             return;
         }
 
-        String regName = GameRegistry.findUniqueIdentifierFor(held.getItem()).toString();
+        String regName = GameRegistry.findUniqueIdentifierFor(held.getItem())
+            .toString();
         String modId = GameRegistry.findUniqueIdentifierFor(held.getItem()).modId;
         String itemName = GameRegistry.findUniqueIdentifierFor(held.getItem()).name;
         int meta = held.getItemDamage();
@@ -46,5 +50,6 @@ public class CommandItemInfo extends CommandBase {
                 sender.addChatMessage(new ChatComponentText("  §b" + OreDictionary.getOreName(id)));
             }
         }
+
     }
 }

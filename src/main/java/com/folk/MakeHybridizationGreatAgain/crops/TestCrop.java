@@ -1,21 +1,20 @@
 package com.folk.MakeHybridizationGreatAgain.crops;
 
-import com.gtnewhorizon.cropsnh.crops.abstracts.NHCropCard;
-
-import cpw.mods.fml.common.registry.GameRegistry;
+import java.awt.Color;
 
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.BiomeDictionary;
 
-import java.awt.*;
+import com.gtnewhorizon.cropsnh.crops.abstracts.NHCropCard;
+
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public class TestCrop extends NHCropCard {
 
     public TestCrop() {
 
         super("testcrop", new Color(0x00FF00), new Color(0x008800));
-        ItemStack silicon = new ItemStack(
-            GameRegistry.findItem("GalacticraftCore", "item.basicItem"), 1, 2);
+        ItemStack silicon = new ItemStack(GameRegistry.findItem("GalacticraftCore", "item.basicItem"), 1, 2);
         this.addDrop(silicon, 5_00);
         this.addLikedBiomes(BiomeDictionary.Type.FOREST);
     }
@@ -29,10 +28,12 @@ public class TestCrop extends NHCropCard {
     public int getGrowthDuration() {
         return 114514;
     }
+
     @Override
     public String getUnlocalizedName() {
-        return "测试";  // "cropsnh_crops.testcrop"
+        return "测试"; // "cropsnh_crops.testcrop"
     }
+
     @Override
     public int getMaxGrowthStage() {
         return 4;

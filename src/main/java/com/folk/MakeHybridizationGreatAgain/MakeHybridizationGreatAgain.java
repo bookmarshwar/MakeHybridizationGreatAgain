@@ -1,15 +1,16 @@
 package com.folk.MakeHybridizationGreatAgain;
 
-import com.folk.MakeHybridizationGreatAgain.commands.CommandItemInfo;
-import com.folk.MakeHybridizationGreatAgain.loader.SeedsLoader;
 import net.minecraftforge.common.MinecraftForge;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.folk.MakeHybridizationGreatAgain.commands.CommandItemInfo;
 import com.folk.MakeHybridizationGreatAgain.loader.BlocksLoader;
+import com.folk.MakeHybridizationGreatAgain.loader.CropConfigLoader;
 import com.folk.MakeHybridizationGreatAgain.loader.MachineLoader;
 import com.folk.MakeHybridizationGreatAgain.loader.RecipeLoader;
+import com.folk.MakeHybridizationGreatAgain.loader.SeedsLoader;
 import com.folk.MakeHybridizationGreatAgain.materials.WerkstoffLoader;
 
 import cpw.mods.fml.common.Mod;
@@ -43,7 +44,7 @@ public class MakeHybridizationGreatAgain {
     public void preInit(FMLPreInitializationEvent event) {
         proxy.preInit(event);
         WerkstoffLoader.init();
-        SeedsLoader.preInit();
+        //SeedsLoader.preInit();
         new BlocksLoader(event);
     }
 
@@ -62,6 +63,7 @@ public class MakeHybridizationGreatAgain {
     // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
     public void postInit(FMLPostInitializationEvent event) {
         proxy.postInit(event);
+        CropConfigLoader.load();
     }
 
     @Mod.EventHandler
