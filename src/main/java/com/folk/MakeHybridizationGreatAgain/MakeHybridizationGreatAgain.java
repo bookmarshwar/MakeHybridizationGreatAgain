@@ -1,5 +1,6 @@
 package com.folk.MakeHybridizationGreatAgain;
 
+import com.folk.MakeHybridizationGreatAgain.commands.CommandItemInfo;
 import com.folk.MakeHybridizationGreatAgain.loader.SeedsLoader;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -22,7 +23,8 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
     modid = MakeHybridizationGreatAgain.MODID,
     version = Tags.VERSION,
     name = "MakeHybridizationGreatAgain",
-    acceptedMinecraftVersions = "[1.7.10]")
+    acceptedMinecraftVersions = "[1.7.10]",
+    dependencies = "after:GalacticraftCore")
 
 public class MakeHybridizationGreatAgain {
 
@@ -66,6 +68,7 @@ public class MakeHybridizationGreatAgain {
     // register server commands in this event handler (Remove if not needed)
     public void serverStarting(FMLServerStartingEvent event) {
         proxy.serverStarting(event);
+        event.registerServerCommand(new CommandItemInfo());
     }
 
     public void getImage() {
