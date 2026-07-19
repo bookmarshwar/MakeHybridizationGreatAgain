@@ -42,6 +42,7 @@ dependencies {
     implementation(gtnhDev("ForestryMC"))
     implementation("com.github.GTNewHorizons:Galacticraft:3.4.29-GTNH")
     implementation(gtnhDev("CraftTweaker"))
+    implementation(gtnhDev("SGCraft"))
 }
 
 @SuppressWarnings('GrMethodMayBeStatic')

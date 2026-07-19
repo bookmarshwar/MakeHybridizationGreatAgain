@@ -9,8 +9,8 @@ import com.folk.MakeHybridizationGreatAgain.commands.CommandItemInfo;
 import com.folk.MakeHybridizationGreatAgain.loader.BlocksLoader;
 import com.folk.MakeHybridizationGreatAgain.loader.CropConfigLoader;
 import com.folk.MakeHybridizationGreatAgain.loader.MachineLoader;
+import com.folk.MakeHybridizationGreatAgain.loader.MutationConfigLoader;
 import com.folk.MakeHybridizationGreatAgain.loader.RecipeLoader;
-import com.folk.MakeHybridizationGreatAgain.loader.SeedsLoader;
 import com.folk.MakeHybridizationGreatAgain.materials.WerkstoffLoader;
 
 import cpw.mods.fml.common.Mod;
@@ -24,8 +24,7 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
     modid = MakeHybridizationGreatAgain.MODID,
     version = Tags.VERSION,
     name = "MakeHybridizationGreatAgain",
-    acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "after:GalacticraftCore")
+    acceptedMinecraftVersions = "[1.7.10]")
 
 public class MakeHybridizationGreatAgain {
 
@@ -44,7 +43,7 @@ public class MakeHybridizationGreatAgain {
     public void preInit(FMLPreInitializationEvent event) {
         proxy.preInit(event);
         WerkstoffLoader.init();
-        //SeedsLoader.preInit();
+        // SeedsLoader.preInit();
         new BlocksLoader(event);
     }
 
@@ -64,6 +63,7 @@ public class MakeHybridizationGreatAgain {
     public void postInit(FMLPostInitializationEvent event) {
         proxy.postInit(event);
         CropConfigLoader.load();
+        MutationConfigLoader.load();
     }
 
     @Mod.EventHandler
